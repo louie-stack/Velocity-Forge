@@ -1,0 +1,8 @@
+{
+  "name": "Velocity Forge - Authority Engineered",
+  "description": "A brutalist, industrial-grade agency website for Velocity Forge, specializing in high-authority branding, development, and strategic PR.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone"
+  ]
+}

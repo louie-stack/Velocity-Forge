@@ -1,0 +1,132 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VELOCITY FORGE | AUTHORITY ENGINEERED</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&family=Syncopate:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        @keyframes grain {
+            0%, 100% { transform:translate(0, 0) }
+            10% { transform:translate(-5%, -10%) }
+            20% { transform:translate(-15%, 5%) }
+            30% { transform:translate(7%, -25%) }
+            40% { transform:translate(-5%, 25%) }
+            50% { transform:translate(-15%, 10%) }
+            60% { transform:translate(15%, 0%) }
+            70% { transform:translate(0%, 15%) }
+            80% { transform:translate(3%, 35%) }
+            90% { transform:translate(-10%, 10%) }
+        }
+
+        .grain-overlay {
+            position: fixed;
+            top: -150%;
+            left: -150%;
+            height: 300%;
+            width: 300%;
+            background-image: url("https://grainy-gradients.vercel.app/noise.svg");
+            opacity: 0.08;
+            pointer-events: none;
+            z-index: 9999;
+            animation: grain 8s steps(10) infinite;
+        }
+
+        body {
+            background-color: #050505;
+            color: #ffffff;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+            cursor: none;
+        }
+
+        .font-sync {
+            font-family: 'Syncopate', sans-serif;
+            letter-spacing: -0.05em;
+        }
+
+        ::-webkit-scrollbar {
+            width: 4px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #0a0a0a;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #333;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #ff0000;
+        }
+
+        .glitch-flash {
+            animation: glitch-flash 0.1s linear forwards;
+        }
+
+        @keyframes glitch-flash {
+            0% { background-color: rgba(255, 0, 0, 0.4); }
+            50% { background-color: rgba(0, 242, 255, 0.4); }
+            100% { background-color: transparent; }
+        }
+
+        /* Consistent CTA Button Animation */
+        .cta-fill {
+            position: relative;
+            z-index: 1;
+            overflow: hidden !important;
+            background-color: transparent !important;
+            border-color: #dc2626 !important; /* red-600 */
+            color: white !important;
+            transition: color 400ms ease-in-out, border-color 400ms ease-in-out !important;
+        }
+
+        .cta-fill::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: #dc2626; /* red-600 */
+            transform: translateY(100%);
+            transition: transform 400ms ease-in-out;
+            z-index: -1;
+        }
+
+        .cta-fill:hover::before {
+            transform: translateY(0);
+        }
+
+        .cta-fill.is-active::before {
+            transform: translateY(0);
+        }
+
+        /* Hide cursor on desktop, show on mobile via JS toggle if needed but requested to disable custom on mobile */
+        @media (pointer: coarse) {
+            body { cursor: auto; }
+        }
+    </style>
+<script type="importmap">
+{
+  "imports": {
+    "react/": "https://esm.sh/react@^19.2.4/",
+    "react": "https://esm.sh/react@^19.2.4",
+    "react-router-dom": "https://esm.sh/react-router-dom@^7.13.0",
+    "lucide-react": "https://esm.sh/lucide-react@^0.574.0",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.4/",
+    "framer-motion": "https://esm.sh/framer-motion@^12.34.1"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+<body>
+    <div id="root"></div>
+    <div class="grain-overlay"></div>
+<script type="module" src="/index.tsx"></script>
+</body>
+</html>
